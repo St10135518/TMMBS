@@ -232,7 +232,7 @@ async def send_newsletter_confirmation_email(email: str):
     """
     subject = "Welcome to TMMBS Newsletter"
     
-    email_body = f"""
+    email_body = """
     Thank you for subscribing to the TMMBS newsletter!
     
     You will receive business insights, industry trends, and consulting tips.
