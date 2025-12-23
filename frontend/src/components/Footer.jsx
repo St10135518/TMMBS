@@ -118,7 +118,7 @@ export const Footer = () => {
               © {new Date().getFullYear()} TMMBS. All rights reserved.
             </p>
             <p className="text-gray-400 text-sm text-center md:text-right">
-              Professional Business Management Consulting Services in South Africa
+              Made By Donald Fotso
             </p>
           </div>
         </div>
