@@ -118,8 +118,7 @@ async def submit_contact_form(form_data: ContactFormCreate):
         
         return {
             "success": True,
-            "message": "Contact form submitted successfully",
-            "data": contact_dict
+            "message": "Contact form submitted successfully"
         }
     except Exception as e:
         logger.error(f"Error submitting contact form: {str(e)}")
