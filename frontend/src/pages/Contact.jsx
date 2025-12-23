@@ -35,14 +35,15 @@ const Contact = () => {
     setIsSubmitting(true);
     
     try {
-      const result = await mockSubmitContactForm(formData);
-      if (result.success) {
+      const response = await axios.post(`${API}/contact`, formData);
+      if (response.data.success) {
         setSubmitSuccess(true);
         setFormData({ name: '', email: '', phone: '', company: '', message: '' });
         setTimeout(() => setSubmitSuccess(false), 5000);
       }
     } catch (error) {
       console.error('Error submitting form:', error);
+      alert('Failed to submit form. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -51,14 +52,15 @@ const Contact = () => {
   const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
     try {
-      const result = await mockSubscribeNewsletter(newsletterEmail);
-      if (result.success) {
+      const response = await axios.post(`${API}/newsletter/subscribe`, { email: newsletterEmail });
+      if (response.data.success) {
         setNewsletterSuccess(true);
         setNewsletterEmail('');
         setTimeout(() => setNewsletterSuccess(false), 5000);
       }
     } catch (error) {
       console.error('Error subscribing:', error);
+      alert('Failed to subscribe. Please try again.');
     }
   };
 
